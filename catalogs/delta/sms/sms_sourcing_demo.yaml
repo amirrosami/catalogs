@@ -1,0 +1,21 @@
+# Isolated SMS staging table used to exercise the migration coordinator.
+apiVersion: platform.example.io/v1
+kind: DeltaTable
+metadata:
+  id: sms.sourcing.demo
+  catalog: lakehouse
+  namespace: staging
+  name: sms_sourcing_demo
+spec:
+  location: s3://catalog-coordinator-test/staging/sms_sourcing_demo
+  columns:
+    - name: event_id
+      type: string
+      nullable: false
+    - name: event_date
+      type: date
+      nullable: true
+  partitionColumns: [event_date]
+  properties:
+    delta.logRetentionDuration: "interval 30 days"
+  description: Isolated migration test table for the SMS pipeline.
