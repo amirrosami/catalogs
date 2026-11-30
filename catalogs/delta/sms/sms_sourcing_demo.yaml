@@ -18,6 +18,9 @@ spec:
     - name: ingest_source
       type: string
       nullable: true
+    - name: test
+      type: string
+      nullable: true
   partitionColumns: [event_date]
   properties:
     delta.logRetentionDuration: "interval 30 days"
